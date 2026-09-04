@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: tn-home-renovations
+    runtime: node
+    region: frankfurt
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NUXT_PUBLIC_SITE_URL
+        sync: false
+      - key: NUXT_STRIPE_SECRET_KEY
+        sync: false
+      - key: NUXT_STRIPE_WEBHOOK_SECRET
+        sync: false
