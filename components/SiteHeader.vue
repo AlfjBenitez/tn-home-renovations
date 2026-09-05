@@ -7,6 +7,7 @@
         <NuxtLink to="/services" @click="closeMenu">Services</NuxtLink>
         <NuxtLink to="/projects" @click="closeMenu">Projects</NuxtLink>
         <a href="/#about" @click="closeMenu">About</a>
+        <NuxtLink to="/refund-policy" @click="closeMenu">Refund policy</NuxtLink>
         <NuxtLink class="nav-cta" to="/quote" @click="closeMenu"><span>Get a quote</span></NuxtLink>
       </nav>
       <button
@@ -24,6 +25,7 @@
     <NuxtLink to="/services" @click="closeMenu">Services</NuxtLink>
     <NuxtLink to="/projects" @click="closeMenu">Projects</NuxtLink>
     <a href="/#about" @click="closeMenu">About</a>
+    <NuxtLink to="/refund-policy" @click="closeMenu">Refund policy</NuxtLink>
     <NuxtLink to="/quote" @click="closeMenu">Get a quote</NuxtLink>
   </div>
 </template>

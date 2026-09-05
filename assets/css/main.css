@@ -55,7 +55,7 @@ header.scrolled {
 .brand { display: flex; align-items: baseline; gap: 10px; font-weight: 800; letter-spacing: -0.025em; }
 .brand strong { font-size: 1.5rem; }
 .brand small { font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 700; }
-.navlinks { display: flex; align-items: center; gap: 26px; font-size: 0.72rem; letter-spacing: 0.11em; text-transform: uppercase; font-weight: 700; }
+.navlinks { display: flex; align-items: center; gap: 22px; font-size: 0.72rem; letter-spacing: 0.11em; text-transform: uppercase; font-weight: 700; }
 .navlinks a.router-link-exact-active:not(.nav-cta) {
   text-decoration: underline;
   text-underline-offset: 6px;
@@ -733,6 +733,11 @@ footer { background: #0f0f0d; color: #bdb9af; padding: 48px 0 22px; }
 .mobile-panel a.router-link-exact-active {
   text-decoration: underline;
   text-underline-offset: 8px;
+}
+
+@media (max-width: 1080px) {
+  .navlinks { display: none; }
+  .menu-btn { display: block; }
 }
 
 @media (max-width: 900px) {

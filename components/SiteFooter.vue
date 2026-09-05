@@ -12,6 +12,7 @@
           <NuxtLink to="/services">Services</NuxtLink>
           <NuxtLink to="/projects">Projects</NuxtLink>
           <NuxtLink to="/quote">Get a quote</NuxtLink>
+          <NuxtLink to="/refund-policy">Refund policy</NuxtLink>
         </div>
         <div class="footer-col">
           <h4>Contact</h4>
