@@ -222,7 +222,7 @@ export const faqs = [
   },
   {
     q: 'How are deposits handled?',
-    a: 'After a quotation is accepted, pay the agreed amount through Stripe Checkout — card (straight away) or Bacs Direct Debit from a UK bank account (typically 3–6 working days). Card details are never entered on this site.'
+    a: 'After a quotation is accepted, pay the agreed amount through Stripe Checkout — card (straight away) or Bacs Direct Debit from a UK bank account (typically 3–6 working days). Card details are never entered on this site. Refunds are explained on the refund policy page.'
   },
   {
     q: 'Which areas do you cover?',

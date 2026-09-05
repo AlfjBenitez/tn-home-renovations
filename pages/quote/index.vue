@@ -285,6 +285,7 @@
             </form>
             <p v-if="payError" class="q-error">{{ payError }}</p>
             <p v-else-if="payNote" class="q-hint">{{ payNote }}</p>
+            <p class="q-hint">Card and Bacs payments follow our <NuxtLink to="/refund-policy">refund policy</NuxtLink>.</p>
           </div>
 
           <blockquote class="q-card q-quote">

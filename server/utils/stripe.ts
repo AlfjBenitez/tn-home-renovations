@@ -20,11 +20,6 @@ export function stripeClient() {
   return new Stripe(stripeSecretKey)
 }
 
-function isBacsUnavailable(err: unknown) {
-  const stripeErr = err as Stripe.errors.StripeError
-  return /bacs|payment_method_type/i.test(`${stripeErr?.code} ${stripeErr?.message || ''}`)
-}
-
 export async function createQuoteCheckout(input: {
   amount: number
   name: string
@@ -40,45 +35,41 @@ export async function createQuoteCheckout(input: {
     payer_email: input.email
   }
 
-  const create = (methods: Stripe.Checkout.SessionCreateParams.PaymentMethodType[]) =>
-    stripe.checkout.sessions.create({
-      mode: 'payment',
-      locale: 'en-GB',
-      customer: input.customerId,
-      customer_update: { name: 'auto' },
-      payment_method_types: methods,
-      payment_method_options: methods.includes('bacs_debit')
-        ? { bacs_debit: { mandate_options: { reference_prefix: 'TNHR' } } }
-        : undefined,
-      line_items: [
-        {
-          quantity: 1,
-          price_data: {
-            currency: 'gbp',
-            unit_amount: input.amount,
-            product_data: {
-              name: 'TN Home Renovations — agreed amount',
-              description: `Quote ${input.reference}`
-            }
+  return stripe.checkout.sessions.create({
+    mode: 'payment',
+    locale: 'en-GB',
+    customer: input.customerId,
+    customer_update: { name: 'auto', address: 'auto' },
+    billing_address_collection: 'required',
+    adaptive_pricing: { enabled: false },
+    payment_method_types: ['card', 'bacs_debit'],
+    payment_method_options: {
+      bacs_debit: {
+        mandate_options: { reference_prefix: 'TNHR' }
+      }
+    },
+    line_items: [
+      {
+        quantity: 1,
+        price_data: {
+          currency: 'gbp',
+          unit_amount: input.amount,
+          product_data: {
+            name: 'TN Home Renovations — agreed amount',
+            description: `Quote ${input.reference}`
           }
         }
-      ],
-      metadata,
-      client_reference_id: input.reference,
-      payment_intent_data: {
-        description: `TN quotation ${input.reference}`,
-        metadata
-      },
-      success_url: `${input.origin}/quote/success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${input.origin}/quote?paid=cancelled`
-    })
-
-  try {
-    return await create(['card', 'bacs_debit'])
-  } catch (err) {
-    if (!isBacsUnavailable(err)) throw err
-    return await create(['card'])
-  }
+      }
+    ],
+    metadata,
+    client_reference_id: input.reference,
+    payment_intent_data: {
+      description: `TN quotation ${input.reference}`,
+      metadata
+    },
+    success_url: `${input.origin}/quote/success?session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${input.origin}/quote?paid=cancelled`
+  })
 }
 
 export function badRequest(statusMessage: string) {

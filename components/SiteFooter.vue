@@ -15,14 +15,18 @@
         </div>
         <div class="footer-col">
           <h4>Contact</h4>
-          <a href="mailto:hello@tnhomerenovations.co.uk">hello@tnhomerenovations.co.uk</a>
-          <a href="tel:+440000000000">+44 0000 000000</a>
+          <a href="mailto:customer@tnhomerenovations.co.uk">customer@tnhomerenovations.co.uk</a>
+          <a href="tel:+447700900123">+447700900123</a>
           <a href="#">Instagram</a>
         </div>
       </div>
       <div class="footer-bottom">
         <span>© 2026 TN Home Renovations</span>
-        <span>Privacy &nbsp;&nbsp; Terms</span>
+        <nav class="footer-legal" aria-label="Legal">
+          <span>Privacy</span>
+          <span>Terms</span>
+          <NuxtLink to="/refund-policy">Refund policy</NuxtLink>
+        </nav>
       </div>
     </div>
   </footer>
